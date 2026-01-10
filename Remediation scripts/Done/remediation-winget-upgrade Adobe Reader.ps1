@@ -1,26 +1,37 @@
-
-######## Remediation script #########
-### Software Remediation Script to update the software
-### Author: John Bryntze
-### Date: Updated January 2026
-
-## Help System to find winget.exe
-$JBNWinGetResolve = Resolve-Path "C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_*_x64__8wekyb3d8bbwe\winget.exe"
-$JBNWinGetPathExe = $JBNWinGetResolve[-1].Path
-
-$JBNWinGetPath = Split-Path -Path $JBNWinGetPathExe -Parent
-set-location $JBNWinGetPath
+<#
+.SYNOPSIS
+    Remediation script for Adobe Acrobat Reader upgrades (2026 version)
+.DESCRIPTION
+    Uses Microsoft.WinGet.Client PowerShell module to upgrade Adobe Reader
+    Updated January 2026 to use official WinGet PowerShell module
+.NOTES
+    Author: John Bryntze
+    Date: Updated January 2026
+#>
 
 ## Variables
 $JBNAppID = "Adobe.Acrobat.Reader.32-bit"
 
-## Run upgrade of the software
+# Check if Microsoft.WinGet.Client module is available
+if (-not (Get-Module -ListAvailable -Name Microsoft.WinGet.Client)) {
+    Write-Error "Microsoft.WinGet.Client module not installed. Please install it first."
+    exit 1
+}
 
-try{
-    .\winget.exe Uninstall -e --id $JBNAppID --silent --purge --disable-interactivity 
+try {
+    # Import the WinGet module
+    Import-Module Microsoft.WinGet.Client -ErrorAction Stop
+
+    Write-Host "Upgrading $JBNAppID..."
+
+    # Upgrade Adobe Reader using the modern PowerShell cmdlet
+    Update-WinGetPackage -Id $JBNAppID -Mode Silent -Force
+
+    Write-Host "Successfully upgraded: $JBNAppID"
     exit 0
 
-}catch{
-    Write-Error "Error while uninstalling upgrade for: $JBNAppID"
+}
+catch {
+    Write-Error "Error while upgrading $JBNAppID : $($_.Exception.Message)"
     exit 1
 }

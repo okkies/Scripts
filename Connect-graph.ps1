@@ -1,6 +1,20 @@
+<#
+.SYNOPSIS
+    Connect to Microsoft Graph API using certificate authentication (2026 version)
+.DESCRIPTION
+    Authenticates to Microsoft Graph using certificate-based authentication with Azure AD
+    Updated January 2026 to follow current security best practices
+.NOTES
+    - Uses certificate authentication (more secure than client secrets)
+    - Returns access token for use with Invoke-RestMethod
+    - PowerShell 5.1 minimum, PowerShell 7+ recommended
+    - Graph API version: Most Intune scripts use 'beta' for feature availability
+      For production: Use v1.0 when possible, beta only when required
+#>
+
 $clientID = "<fillme>" #  App Id MS Graph API Connector SPN
 $TenantName = "<tenant>.onmicrosoft.com" # Example bliepbloep.onmicrosoft.com
-$TenantID = "<fillme2>" # Tenant ID 
+$TenantID = "<fillme2>" # Tenant ID
 $CertificatePath = "Cert:\LocalMachine\my\<certpath>" # Add the Certificate Path Including Thumbprint here e.g. cert:\currentuser\my\6C1EE1A11F57F2495B57A567211220E0ADD72DC1 >#
 ##Import Certificate
 

@@ -1,13 +1,32 @@
+<#
+.SYNOPSIS
+    Remediation script for WinGet package upgrades (2026 version)
+.DESCRIPTION
+    Uses Microsoft.WinGet.Client PowerShell module to upgrade packages
+    Updated January 2026 to use official WinGet PowerShell module
+#>
+
 $app_2upgrade = "WINGETPROGRAMID"
 
-try{
-    $Winget = Get-ChildItem -Path (Join-Path -Path (Join-Path -Path $env:ProgramFiles -ChildPath "WindowsApps") -ChildPath "Microsoft.DesktopAppInstaller*_x64*\winget.exe")
+# Check if Microsoft.WinGet.Client module is available
+if (-not (Get-Module -ListAvailable -Name Microsoft.WinGet.Client)) {
+    Write-Error "Microsoft.WinGet.Client module not installed. Please install it first."
+    exit 1
+}
 
-    # upgrade command
-    &$winget upgrade --exact $app_2upgrade --silent --force --accept-package-agreements --accept-source-agreements
+try {
+    # Import the WinGet module
+    Import-Module Microsoft.WinGet.Client -ErrorAction Stop
+
+    # Upgrade the package using the modern PowerShell cmdlet
+    Write-Host "Upgrading package: $app_2upgrade"
+    Update-WinGetPackage -Id $app_2upgrade -Mode Silent -Force
+
+    Write-Host "Successfully upgraded: $app_2upgrade"
     exit 0
 
-}catch{
-    Write-Error "Error while installing upgrade for: $app_2upgrade"
+}
+catch {
+    Write-Error "Error while upgrading $app_2upgrade : $($_.Exception.Message)"
     exit 1
 }
