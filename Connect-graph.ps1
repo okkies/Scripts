@@ -11,15 +11,18 @@ if (-not $Certificate) {
     exit
 }
 
+# Extract thumbprint from certificate
+$certificateThumbprint = $Certificate.Thumbprint
+
 function Get-GraphAccessToken {
     param(
-        [string]$clientID,              # Client ID (Application ID) of the Azure AD applicationg
+        [string]$clientID,              # Client ID (Application ID) of the Azure AD application
         [string]$tenantID,              # Azure AD tenant ID
         [string]$certificateThumbprint  # Thumbprint of the certificate used for authentication
     )
 
     # Get the certificate from the certificate store using the provided thumbprint
-    $certificate = Get-Item $CertificatePath
+    $certificate = Get-Item "Cert:\LocalMachine\my\$certificateThumbprint"
 
     <# Check if the NuGet package provider is installed, if not, install it
     if (-not (Get-PackageProvider -Name 'NuGet' -ListAvailable -ErrorAction SilentlyContinue)) {
@@ -51,15 +54,11 @@ function Get-GraphAccessToken {
     Connect-AzAccount -Tenant $tenantID -ApplicationId $clientID -CertificateThumbprint $certificate.Thumbprint 
 
     # Get the access token using the connected Azure context
-    $token = Get-AzAccessToken -ResourceUrl 'https://graph.microsoft.com' 
+    $token = Get-AzAccessToken -ResourceUrl 'https://graph.microsoft.com'
     $accessToken = $token.Token
 
-
-
-    # Return the custom object
+    # Return the token object
     return $token
-    return $accessToken
-    Disconnect-AzAccount
 }
 
 # Call the function and store the returned values

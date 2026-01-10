@@ -21,6 +21,6 @@ try{
     exit 0
 
 }catch{
-    Write-Error "Error while installing upgarde for: $JBNAppID"
+    Write-Error "Error while uninstalling upgrade for: $JBNAppID"
     exit 1
 }

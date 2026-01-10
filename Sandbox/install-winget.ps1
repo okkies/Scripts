@@ -16,7 +16,7 @@ if (-not([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdenti
 }
 
 if ((Get-ExecutionPolicy) -notmatch "RemoteSigned") {
-   Set-ExecutionPolicy -ExecutionPolicy Bypass Process -Force
+   Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
 }
 
 # Create temporary directory

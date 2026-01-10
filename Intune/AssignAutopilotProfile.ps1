@@ -2,17 +2,33 @@ function AssignAutopilotProfile {
     param (
         [Parameter(Mandatory=$true)]
         [string]$accesstoken,
-        
+
         [Parameter(Mandatory=$true)]
         [string]$profilename,
-        
+
         [Parameter(Mandatory=$true)]
         [string]$autopilotgrp_id
     )
-    
+
     # Get AutoPilot Profile
-    $ap1 = Get-AutoPilotProfile -name $profilename
-    $id = $ap1.id
+    $graphApiVersion = "beta"
+    $uri = "https://graph.microsoft.com/$graphApiVersion/deviceManagement/windowsAutopilotDeploymentProfiles?`$filter=displayName eq '$profilename'"
+    $headers = @{
+        "Authorization" = "Bearer $accesstoken"
+    }
+
+    try {
+        $ap1 = (Invoke-RestMethod -Uri $uri -Method Get -Headers $headers).value
+        if (-not $ap1) {
+            Write-Error "AutoPilot profile '$profilename' not found"
+            return
+        }
+        $id = $ap1.id
+    }
+    catch {
+        Write-Error "Error retrieving AutoPilot profile: $($_.Exception.Message)"
+        return
+    }
     
     # Fixed Variables
     $graphApiVersion = "beta"

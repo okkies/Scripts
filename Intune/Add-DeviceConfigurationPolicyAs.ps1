@@ -57,7 +57,7 @@ Function Add-DeviceConfigurationPolicyAssignment(){
         }
     
         # Checking if there are Assignments already configured in the Policy
-        $DCPA = Get-DeviceConfigurationPolicyAssignment -id $ConfigurationPolicyId
+        $DCPA = Get-DeviceConfigurationPolicyAssignment -id $ConfigurationPolicyId -accesstoken $accesstoken
     
         $TargetGroups = @()
     
@@ -71,7 +71,7 @@ Function Add-DeviceConfigurationPolicyAssignment(){
     
             }
     
-            # Looping through previously configured assignements
+            # Looping through previously configured assignments
     
             $DCPA | foreach {
     

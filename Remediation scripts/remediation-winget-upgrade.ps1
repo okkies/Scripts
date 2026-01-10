@@ -8,6 +8,6 @@ try{
     exit 0
 
 }catch{
-    Write-Error "Error while installing upgarde for: $app_2upgrade"
+    Write-Error "Error while installing upgrade for: $app_2upgrade"
     exit 1
 }
