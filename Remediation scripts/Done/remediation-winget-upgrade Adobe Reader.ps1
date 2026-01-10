@@ -2,7 +2,7 @@
 ######## Remediation script #########
 ### Software Remediation Script to update the software
 ### Author: John Bryntze
-### Date: 6th January 2023
+### Date: Updated January 2026
 
 ## Help System to find winget.exe
 $JBNWinGetResolve = Resolve-Path "C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_*_x64__8wekyb3d8bbwe\winget.exe"

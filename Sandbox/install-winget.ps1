@@ -1,9 +1,9 @@
 <#
 ==================================================================================================================
-Name:           
-Description:    
+Name:           Install Windows Package Manager (WinGet)
+Description:    Installs WinGet and its dependencies on Windows systems
 Version:        1.0
-Date :          26/2/2023
+Date :          Updated January 2026
 Website:        https://bonben365.com
 Script by:      https://github.com/bonben365
 For detailed script execution: https://bonben365.com/
