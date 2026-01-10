@@ -1,9 +1,9 @@
 <#
 ==================================================================================================================
 Name:           Install Windows Store in Windows Sandbox
-Description:    This script Installs Install Windows Store in Windows Sandbox
+Description:    This script installs Windows Store in Windows Sandbox
 Version:        1.0
-Date :          26/2/2023
+Date :          Updated January 2026
 Website:        https://bonben365.com
 Script by:      https://github.com/bonben365
 For detailed script execution: https://bonben365.com/how-to-install-windows-store-in-windows-sandbox-in-windows-11/

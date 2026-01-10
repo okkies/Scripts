@@ -1,10 +1,40 @@
-$Winget = Get-ChildItem -Path (Join-Path -Path (Join-Path -Path $env:ProgramFiles -ChildPath "WindowsApps") -ChildPath "Microsoft.DesktopAppInstaller*_x64*\winget.exe")
+<#
+.SYNOPSIS
+    Detection script for all WinGet package upgrades (2026 version)
+.DESCRIPTION
+    Uses Microsoft.WinGet.Client PowerShell module to detect all available upgrades
+    Updated January 2026 to use official WinGet PowerShell module
+#>
 
-if ($(&$winget upgrade) -gt 3) {
-	Write-Host "Upgrade(s) available."
-	exit 1 # upgrade available, remediation needed
+# Check if Microsoft.WinGet.Client module is available
+if (-not (Get-Module -ListAvailable -Name Microsoft.WinGet.Client)) {
+    Write-Host "Microsoft.WinGet.Client module not installed. Please install it first."
+    exit 1
 }
-else {
-		Write-Host "No Upgrade available"
-		exit 0 # no upgared, no action needed
+
+try {
+    # Import the WinGet module
+    Import-Module Microsoft.WinGet.Client -ErrorAction Stop
+
+    # Get all installed packages
+    $installedPackages = Get-WinGetPackage
+
+    # Filter for packages with available updates
+    $packagesWithUpdates = $installedPackages | Where-Object { $_.IsUpdateAvailable -eq $true }
+
+    if ($packagesWithUpdates.Count -gt 0) {
+        Write-Host "Upgrade(s) available for $($packagesWithUpdates.Count) package(s):"
+        $packagesWithUpdates | ForEach-Object {
+            Write-Host "  - $($_.Name) ($($_.Id)): $($_.InstalledVersion) -> $($_.AvailableVersion)"
+        }
+        exit 1 # upgrades available, remediation needed
+    }
+    else {
+        Write-Host "No upgrades available"
+        exit 0 # no upgrade, no action needed
+    }
+}
+catch {
+    Write-Error "Error checking for upgrades: $($_.Exception.Message)"
+    exit 1
 }

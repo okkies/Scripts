@@ -65,4 +65,3 @@ Function Get-DeviceConfigurationPolicySC(){
 
 # Example usage:
 # Get-DeviceConfigurationPolicySC -accesstoken "your_access_token_here"
-Get-DeviceConfigurationPolicySC -accesstoken $accessToken

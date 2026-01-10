@@ -72,7 +72,7 @@ Function Add-DeviceConfigurationPolicyAssignmentSC(){
 
             }
 
-            # Looping through previously configured assignements
+            # Looping through previously configured assignments
 
             $DCPA | foreach {
 
