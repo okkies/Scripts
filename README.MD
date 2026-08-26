@@ -29,5 +29,6 @@ All remediation scripts log to `%ProgramData%\Microsoft\IntuneManagementExtensio
 | `detection/remediation-diskspace` | Flags devices below 10% / 20 GB free; cleans temp files, WU cache, Delivery Optimization cache and Recycle Bin |
 | `detection/remediation-pendingreboot` | Flags pending reboots (CBS, WU, file renames, rename, uptime > 14 days); toasts the logged-on user, or reboots after 5 min when nobody is logged on |
 | `detection/remediation-defender-health` | Flags disabled real-time protection, stale signatures or missing scans; re-enables protection, updates signatures, kicks off a quick scan |
+| `detection/remediation-bitlocker` | Flags unencrypted/suspended BitLocker or a missing recovery protector; resumes protection, adds a recovery password and escrows it to Entra ID |
 
 Thresholds live at the top of each script - tune them before deploying.
